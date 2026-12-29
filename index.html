@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>پارسی گنج</title>
+<meta name="theme-color" content="#fffdf8">
+<meta name="description" content="پارسی گنج: سروده های پارسی به داستان های روان و امروزی">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="img/favicon-48.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-title" content="پارسی گنج">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="پارسی گنج">
+<meta property="og:title" content="پارسی گنج">
+<meta property="og:description" content="سروده های پارسی به داستان های روان و امروزی">
+<meta property="og:url" content="https://persian-dastangoo.web.app/">
+<meta property="og:image" content="https://persian-dastangoo.web.app/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<style>
+:root{--bg:#faf6ec;--card:#fffdf8;--ink:#16304d;--mute:#56657a;--line:#e7dec8;--accent:#17446f;--on:#fff;--red:#1a6f75;--gold:#c6904a;--mark:url(img/mark.png);--word:url(img/word.png);--scale:1;--top:56px;--bottom:64px;--title:Lalezar,Vazirmatn,Tahoma,sans-serif}
+[data-theme=sepia]{--bg:#f0e6d0;--card:#f9f2e2;--ink:#2c3344;--mute:#655a49;--line:#dbcba9;--accent:#1d466b;--on:#fff;--red:#1b6065}
+[data-theme=night]{--bg:#0c1626;--card:#13213a;--ink:#e4e9f2;--mute:#9fabc0;--line:#27395a;--accent:#72c9ce;--on:#0c1626;--red:#e4ae66;--mark:url(img/mark-night.png);--word:url(img/word-night.png)}
+/* Zoom changes the root size, so everything written in rem grows; the two bars are in px and stay put. */
+html{font-size:calc(16px * var(--scale));scroll-padding:calc(var(--top) + 12px) 0 calc(var(--bottom) + 12px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.9 Vazirmatn,Tahoma,sans-serif;padding:var(--top) 0 calc(var(--bottom) + env(safe-area-inset-bottom));overflow-wrap:break-word}
+a{color:var(--accent);text-decoration:none}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+[hidden]{display:none!important}
+
+header{position:fixed;inset:0 0 auto;height:var(--top);background:var(--card);border-bottom:1px solid var(--line);z-index:5}
+.head{max-width:46rem;height:100%;margin:auto;padding:0 12px;display:flex;align-items:center;gap:6px}
+.brand{margin-inline-end:auto;display:flex;flex:none;align-items:center;gap:8px;height:44px}
+.brand i,.brand b{display:block;background:var(--mark) center/contain no-repeat;width:42px;height:42px}
+.brand b{background-image:var(--word);width:80px;height:26px}
+.brand.compact{margin:0}
+.brand.compact b{display:none}
+.tool{display:flex;align-items:center;justify-content:center;gap:6px;height:40px;min-width:40px;padding:0 8px;border:1px solid var(--line);border-radius:8px;font-size:13px;white-space:nowrap;flex:none}
+.tool:disabled{opacity:.35;cursor:default}
+#panel{position:absolute;top:calc(var(--top) + 4px);left:max(12px,calc(50% - 23rem + 12px));background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px;box-shadow:0 8px 24px #0003;width:190px;font-size:14px}
+.sizes{display:flex;gap:6px;margin-bottom:6px}
+.sizes .tool{flex:1}
+#colors{display:grid;gap:4px}
+#colors button{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:6px;font-size:14px}
+#colors button[aria-pressed=true]{outline:2px solid var(--accent);outline-offset:-2px}
+#colors i{width:22px;height:22px;border-radius:50%;border:1px solid #8886}
+#settings{font:600 19px/1 Vazirmatn,sans-serif;gap:2px}
+#settings small{font-size:12px}
+#where{flex:1;min-width:0;display:flex;align-items:center;gap:8px;height:46px;padding:0 8px;border-radius:10px;border:0;background:var(--accent);color:var(--on);text-align:start;line-height:1.5}
+#where span{min-width:0;flex:1}
+#where b,#where small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#where b{font-size:13px}
+#where small{font-size:12px}
+#where em{flex:none;font-style:normal;font-size:12px;font-weight:600;background:var(--on);color:var(--accent);border-radius:999px;padding:3px 10px}
+#bar{position:absolute;bottom:-1px;right:0;height:3px;width:0;background:var(--red)}
+
+#dock{position:fixed;inset:auto 0 0;background:var(--card);border-top:1px solid var(--line);z-index:5;padding-bottom:env(safe-area-inset-bottom)}
+#dock>div{max-width:46rem;margin:auto;height:var(--bottom);display:grid;grid-auto-flow:column;grid-auto-columns:1fr}
+#dock a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;line-height:1.4;text-align:center;padding:0 2px}
+#dock [aria-current=page]{font-weight:600;box-shadow:inset 0 3px var(--accent)}
+
+main{max-width:40rem;margin:auto;padding:1rem 1rem 2.5rem}
+h1{font:400 2rem/1.6 var(--title);text-align:center;margin:.75rem 0}
+.hero{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;gap:.6rem;padding:1.4rem 3rem 1.2rem;margin:0 0 1.2rem;background:#faf5ea;border:1px solid #e7dec8;border-radius:16px}
+.hero::before,.hero::after{content:"";position:absolute;top:0;bottom:0;width:44px;background:url(img/ornament-l.jpg) left center/cover}
+.hero::before{left:0}
+.hero::after{right:0;background-image:url(img/ornament-r.jpg);background-position:right center}
+.hero img{display:block;max-width:100%;height:auto}
+[data-theme=night] .hero{filter:brightness(.88)}
+@media(min-width:600px){.hero::before,.hero::after{width:72px}}
+footer{max-width:40rem;margin:auto;padding:1.5rem 1rem 2rem;border-top:1px solid var(--line);text-align:center}
+footer p{margin:1rem 0 0;font-size:.85rem}
+.social{display:flex;justify-content:center;flex-wrap:wrap;gap:.6rem}
+.social a{display:flex;align-items:center;gap:.5rem;min-height:44px;padding:0 1.1rem;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font-size:.85rem}
+.social a:hover{border-color:var(--gold)}
+h2{font-size:1.1rem;margin:2.25rem 0 .75rem;padding-bottom:.35rem;border-bottom:2px solid var(--line)}
+.note{color:var(--mute);font-size:.85rem;margin:0}
+input[type=search]{width:100%;box-sizing:border-box;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.6rem 1rem}
+.button{display:inline-block;background:var(--accent);color:var(--on);border-radius:8px;padding:.45rem 1.4rem;font-weight:600}
+
+/* The ruled frame (jadval) of Persian manuscripts marks "where you are". */
+.frame{background:var(--card);border:1px solid var(--gold);outline:3px solid var(--card);box-shadow:0 0 0 4px var(--gold);padding:1rem 1.2rem;margin:1.5rem 4px}
+.frame h2{border:0;margin:0;padding:0;font-size:.85rem;font-weight:400;color:var(--mute)}
+.frame strong{display:block;font-size:1.25rem;margin:.15rem 0}
+progress{width:100%;height:6px;border:0;border-radius:3px;background:var(--line);overflow:hidden;appearance:none;display:block;margin:.5rem 0}
+progress::-webkit-progress-bar{background:var(--line)}
+progress::-webkit-progress-value{background:var(--red)}
+progress::-moz-progress-bar{background:var(--red)}
+
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin:.75rem 0 1rem}
+.chips button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:.1rem .8rem;font-size:.85rem}
+.chips button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on)}
+.list{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.list li{display:flex;align-items:center;border-top:1px solid var(--line)}
+.list li:first-child{border-top:0}
+.row{flex:1;min-width:0;display:flex;gap:.8rem;align-items:center;padding:.75rem 1rem;color:var(--ink)}
+.row:hover{background:color-mix(in srgb,var(--accent) 8%,transparent)}
+.row b{display:block;font-weight:600}
+.row small{display:block;color:var(--mute);font-size:.8rem}
+.num{width:2rem;flex:none;text-align:center;color:var(--red);font-weight:600}
+.go{margin-inline-start:auto;color:var(--mute)}
+.remove{padding:.75rem 1rem;color:var(--mute);font-size:.8rem}
+
+article{font:400 1.25rem/2.3 "Noto Naskh Arabic",serif}
+article h3{font-size:1.1em;color:var(--red);text-align:center;margin:2.5rem 0 1rem}
+article p{white-space:pre-line;margin:0 0 1rem}
+.tools{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem;font:400 .85rem Vazirmatn,sans-serif}
+.tools details[open]{flex-basis:100%;order:2}
+.tools summary{cursor:pointer;color:var(--accent)}
+.mark{display:flex;align-items:center;gap:.35rem;color:var(--mute);font-size:.8rem}
+.mark[aria-pressed=true]{color:var(--red)}
+.mark[aria-pressed=true] svg{fill:currentColor}
+.verses{display:grid;grid-template-columns:1fr 1fr;gap:0 1.5rem;text-align:center;border-block:3px double var(--accent);padding:.8rem 0;margin-top:.5rem;font:400 1.05rem/2.3 "Noto Naskh Arabic",serif}
+.end{text-align:center;margin-top:2.5rem}
+@media(max-width:520px){.verses{grid-template-columns:1fr}.verses span:nth-child(even){margin-bottom:.6rem}}
+@media(max-width:400px){#dock a{font-size:11px;white-space:nowrap}}
+@media(max-width:360px){.head{padding:0 8px}.brand b{width:74px;height:24px}}
+.tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(6.5rem,1fr));gap:.4rem;margin:.75rem 0}
+.tabs>*{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:.35rem .5rem;text-align:center;font-size:.9rem;color:var(--ink)}
+.tabs>[aria-current=page],.tabs>[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--on);font-weight:600}
+.find{display:flex;gap:.4rem}
+.find input{flex:1;min-width:0}
+.find button{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:0 .9rem;font-size:.9rem}
+.find button[aria-expanded=true]{border-color:var(--accent);color:var(--accent)}
+.ends{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:1rem;text-align:start}
+.ends a{display:block;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.6rem .9rem;color:var(--ink)}
+.ends small{display:block;color:var(--mute);font-size:.8rem}
+.ends a:last-child{text-align:end}
+dialog{width:min(40rem,100%);max-width:100%;max-height:85vh;margin:auto auto 0;padding:0;border:1px solid var(--line);border-radius:16px 16px 0 0;background:var(--bg);color:var(--ink);overflow:auto}
+dialog::backdrop{background:#0007}
+.sheet{padding:0 1rem 1.5rem}
+.sheet header{position:sticky;top:0;height:auto;display:flex;justify-content:space-between;align-items:center;padding:.6rem 0;background:var(--bg);border:0}
+.sheet h2{margin:1.25rem 0 .5rem;font-size:.95rem}
+.sheet header h2{margin:0;border:0}
+.sheet .row{width:100%;text-align:start}
+.sheet .row[aria-current=true]{background:color-mix(in srgb,var(--accent) 14%,transparent);font-weight:600}
+.sheet .sub .row{padding-inline-start:2.5rem}
+.peek{flex:none;min-height:40px;margin-inline-end:.5rem;padding:0 .7rem;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--accent);font-size:.75rem;white-space:nowrap}
+.peek[aria-expanded=true]{background:var(--accent);border-color:var(--accent);color:var(--on)}
+.blurb{margin:.4rem 0 .8rem;padding:.2rem .9rem;border-inline-start:3px solid var(--gold);font:400 1.05rem/2.1 "Noto Naskh Arabic",serif;white-space:pre-line}
+.list li{flex-wrap:wrap}
+.list li .blurb{flex-basis:100%;margin:0 1rem .8rem}
+.cycle{margin:0 0 .5rem}
+.chead{display:flex;align-items:center;background:color-mix(in srgb,var(--accent) 18%,var(--card));border:1px solid color-mix(in srgb,var(--accent) 45%,var(--card));border-radius:10px}
+.cycle.open .chead{background:var(--accent);border-color:var(--accent);color:var(--on)}
+.cycle.open .chead .toggle small{color:var(--on)}
+.cycle.open .toggle::before{border-color:var(--on)}
+.toggle{flex:1;min-width:0;display:flex;align-items:center;gap:.6rem;padding:.65rem .9rem;text-align:start;font-weight:600}
+.toggle::before{content:"";width:7px;height:7px;flex:none;border:solid var(--accent);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .15s}
+.toggle[aria-expanded=false]::before{transform:rotate(135deg)}
+.toggle small{display:block;font-weight:400;color:var(--mute);line-height:1.5}
+.cycle .list{margin-top:.4rem;margin-inline-start:.7rem;border-inline-start:4px solid var(--accent)}
+.era{display:flex;justify-content:space-between;align-items:center;margin:.6rem 0 .4rem;font-weight:600}
+.era .peek{margin:0}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-bottom:1rem}
+.meta .peek{margin:0}
+.book h1,h1.book{font-size:1.7rem;margin:0}
+/* story and book names */
+.row b,.frame strong,.sheet h2,.ends a,.toggle{font-family:var(--title);font-weight:400}
+.row b{font-size:1.15rem}
+.ends small,.toggle small{font-family:Vazirmatn,Tahoma,sans-serif}
+#where b{font-family:var(--title);font-weight:400;font-size:15px}
+.acts{flex-basis:100%;display:flex;align-items:center;gap:.4rem;padding:0 .8rem .7rem}
+.acts small{margin-inline-end:auto;color:var(--mute);font-size:.75rem;line-height:1.5}
+.acts .peek{margin:0;min-height:36px}
+.read{flex:none;display:flex;align-items:center;gap:.35rem;min-height:36px;padding:0 .9rem;border-radius:999px;background:var(--accent);color:var(--on);font-size:.8rem;font-weight:600}
+.acts+.blurb{margin-top:0}
+.list li:has(>.here){box-shadow:inset -4px 0 var(--red);background:color-mix(in srgb,var(--red) 7%,transparent)}
+.help{margin:0 0 .5rem;font-size:.85rem;color:var(--mute)}
+</style>
+</head>
+<body>
+<header>
+  <div class="head">
+    <a class="brand" id="brand" href="#" aria-label="پارسی گنج، خانه"><i></i><b></b></a>
+    <button type="button" id="where" aria-haspopup="dialog" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"/></svg><span><b id="where-book"></b><small id="where-at"></small></span><em>نقشه</em></button>
+    <button type="button" class="tool" id="settings" aria-haspopup="true" aria-expanded="false" aria-label="تنظیمات خواندن" title="تنظیمات خواندن">آ<small>آ</small></button>
+  </div>
+  <div id="panel" hidden>
+    <div class="sizes">
+      <button type="button" class="tool" id="minus">ریزتر</button>
+      <button type="button" class="tool" id="plus">درشت‌تر</button>
+    </div>
+    <div id="colors"></div>
+  </div>
+  <div id="bar"></div>
+</header>
+<dialog id="map" aria-label="نقشهٔ مکان"></dialog>
+<main id="app"></main>
+<footer>
+  <div class="social">
+    <a href="https://www.instagram.com/parsi_ganj/" target="_blank" rel="me noopener" aria-label="اینستاگرام پارسی گنج"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg><span dir="ltr">parsi_ganj</span></a>
+    <a href="https://www.youtube.com/@ParsiGanj" target="_blank" rel="me noopener" aria-label="یوتیوب پارسی گنج"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3z"/></svg><span dir="ltr">@ParsiGanj</span></a>
+  </div>
+  <p><a href="about.html">دربارهٔ پارسی گنج</a></p>
+</footer>
+<nav id="dock" aria-label="جابه‌جایی"><div></div></nav>
+<script>
+const $=id=>document.getElementById(id), app=$('app'), fa=n=>n.toLocaleString('fa-IR',{useGrouping:false});
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+const keep=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const el=(tag,attrs={},...kids)=>{const e=document.createElement(tag);for(const[k,v]of Object.entries(attrs))k in e?e[k]=v:e.setAttribute(k,v);e.append(...kids.filter(k=>k!==null&&k!==undefined&&k!==false));return e};
+const file=async p=>{const r=await fetch('data/'+p);if(!r.ok)throw 0;return r.json()};
+let corpus=null;
+const find_=async term=>{
+  term=term.trim().replace(/ي/g,'ی').replace(/ك/g,'ک');if(term.length<2)return [];
+  corpus??=file('search-index.json').then(names=>Promise.all(names.map(n=>file('search/'+n+'.json')))).then(parts=>
+    parts.flat().sort((a,b)=>a[1]<b[1]?-1:a[1]>b[1]?1:a[2]-b[2])).catch(e=>{corpus=null;throw e});
+  const hits=[];
+  for(const[id,title,ordinal,heading,text]of await corpus){
+    if(!(heading+' '+text).includes(term))continue;
+    const from=Math.max(0,text.indexOf(term)-40);
+    hits.push({id,title,ordinal,heading,snippet:text.slice(from,from+120)});if(hits.length===40)break}
+  return hits};
+const get=async u=>{
+  const [path,query]=u.split('?'), [,,kind,id]=path.split('/');
+  if(kind==='search')return find_(new URLSearchParams(query).get('term'));
+  if(kind==='stories')return file('stories/'+id+'.json');
+  return file(id?'volumes/'+id+'.json':'volumes.json')};
+const icon=d=>{const t=document.createElement('template');t.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;return t.content.firstChild};
+const I={home:'M4 11 12 4l8 7M6 10v10h12V10',list:'M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01',prev:'M5 12h14M13 6l6 6-6 6',next:'M19 12H5M11 6l-6 6 6 6',book:'M12 6c-2-1.5-5-2-8-1v13c3-1 6-.5 8 1 2-1.5 5-2 8-1V5c-3-1-6-.5-8 1zM12 6v13',mark:'M7 4h10v16l-5-4-5 4z'};
+
+/* text size and background */
+let size=load('size',20), theme=load('theme','light'), current=null, turn=0, locate=null, openMap=null;
+const themes=[['light','سفید','#faf6ec'],['sepia','کرم','#f0e6d0'],['night','تیره','#0c1626']];
+function prefs(){
+  document.documentElement.dataset.theme=theme;
+  document.documentElement.style.setProperty('--scale',size/20);
+  $('minus').disabled=size<=16;$('plus').disabled=size>=30;
+  $('colors').replaceChildren(...themes.map(([key,name,color])=>{const i=el('i');i.style.background=color;
+    return el('button',{type:'button','aria-pressed':String(key===theme),onclick:()=>{theme=key;prefs()}},i,name)}));
+  document.querySelector('meta[name=theme-color]').content=getComputedStyle(document.documentElement).getPropertyValue('--card').trim();
+  keep('size',size);keep('theme',theme);
+}
+const zoom=step=>{const p=ratio();size=Math.min(30,Math.max(16,size+step));prefs();if(current)scrollTo(0,p*max())};
+function openPanel(open){$('panel').hidden=!open;$('settings').setAttribute('aria-expanded',open)}
+$('plus').onclick=()=>zoom(2);
+$('minus').onclick=()=>zoom(-2);
+$('settings').onclick=()=>openPanel($('panel').hidden);
+$('where').onclick=()=>openMap?.();
+$('map').onclick=e=>{if(e.target===$('map')||e.target.closest('a'))$('map').close()};
+document.addEventListener('click',e=>{if(e.target.isConnected&&!$('panel').contains(e.target)&&!$('settings').contains(e.target))openPanel(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')openPanel(false)});
+
+/* reading position */
+const max=()=>document.documentElement.scrollHeight-innerHeight;
+const ratio=()=>max()>0?Math.min(1,scrollY/max()):0;
+addEventListener('scroll',()=>{if(!current)return;const p=ratio();locate?.();$('bar').style.width=p*100+'%';keep('pos:'+current,p)},{passive:true});
+
+/* bottom bar: the same three places, in the same order, on every page */
+function dock(here){
+  const vol=load('vol');
+  $('dock').firstElementChild.replaceChildren(...[['خانه','home','#','home'],['فهرست','list',vol?'#volume='+vol:'#list','list'],['نشانک‌ها','mark','#marks','marks']].map(([label,ic,href,key])=>{
+    const a=el('a',{href},icon(I[ic]),label);if(key===here)a.setAttribute('aria-current','page');return a}));
+}
+
+const row=(href,title,note,lead,teaser)=>el('a',{href,className:'row'},lead,el('span',{},el('b',{},title),teaser?el('span',{className:'hook'},teaser):null,note?el('small',{},note):null),el('span',{className:'go','aria-hidden':'true'},'‹'));
+const list=items=>el('ul',{className:'list'},...items.map(x=>el('li',{},...[].concat(x))));
+/* A book is a work; its volumes (دفتر) and eras (دوره) become tabs. New books need data only: see docs/navigation.md */
+const works=all=>Object.values(all.reduce((m,v)=>((m[v.work_id]??=[]).push(v),m),{}));
+const bookName=v=>v.title==='متن کامل'?v.work:v.work+'، '+v.title;
+const lastVolume=vs=>vs.find(v=>v.id===load('work:'+vs[0].work_id))??vs[0];
+const books=all=>list(works(all).map(vs=>row('#volume='+lastVolume(vs).id,vs[0].work,
+  `${vs[0].poet}، ${vs.length>1?fa(vs.length)+' دفتر، ':''}${fa(vs.reduce((n,v)=>n+v.stories,0))} داستان`,icon(I.book))));
+/* descriptions never sit open in a list: one button, «مرور کوتاه», shows and hides each */
+const peek=(text,name)=>{const body=el('p',{className:'blurb',hidden:true},text);
+  const button=el('button',{type:'button',className:'peek','aria-expanded':'false','aria-label':'مرور کوتاهِ '+name,onclick:()=>{body.hidden=!body.hidden;button.setAttribute('aria-expanded',String(!body.hidden))}},'مرور کوتاه');
+  return [button,body]};
+const percent=id=>{const p=load('pos:'+id,0);return p>.95?100:Math.round(p*100)};
+const eraOf=x=>x.group?.era??'';
+const eras=items=>[...new Set(items.map(eraOf).filter(Boolean))];
+
+async function home(all){
+  const find=el('input',{type:'search',placeholder:'جست‌وجو در متن همهٔ داستان‌ها','aria-label':'جست‌وجو'}), hits=el('div');
+  let timer;find.oninput=()=>{clearTimeout(timer);timer=setTimeout(async()=>{const t=find.value.trim();
+    if(t.length<2)return hits.replaceChildren();
+    try{const r=await get('/api/search?term='+encodeURIComponent(t));if(t!==find.value.trim())return;
+      hits.replaceChildren(el('h2',{},'نتیجهٔ جست‌وجو'),r.length?list(r.map(x=>row('#story='+x.id+'='+x.ordinal,x.title+'، '+x.heading,'… '+x.snippet+' …'))):el('p',{},'چیزی پیدا نشد. واژهٔ دیگری را امتحان کنید.'))}
+    catch{hits.replaceChildren(el('p',{},'جست‌وجو انجام نشد. دوباره تلاش کنید.'))}},300)};
+
+  let resume=null;const last=load('last');
+  if(last){const p=percent(last.id);
+    resume=el('section',{className:'frame'},el('h2',{},'ادامهٔ خواندن'),el('strong',{},last.title),
+      el('progress',{max:100,value:p,'aria-label':'پیشرفت'}),el('p',{className:'note'},p===100?'این داستان را تمام کرده‌اید.':p<1?'در ابتدای داستان هستید.':fa(p)+'٪ خوانده شده'),
+      el('a',{href:'#story='+last.id,className:'button'},p===100?'دوباره بخوانید':'ادامه بدهید'))}
+
+  const hero=el('div',{className:'hero'},el('img',{src:'img/mark.png',alt:'',width:121,height:120}),el('img',{src:'img/word.png',alt:'پارسی گنج',width:161,height:52}));
+  return [hero,el('h1',{},'بازگوکننده‌ی سروده های پارسی به داستان های روان و امروزی'),resume,el('h2',{},'کتاب‌ها'),books(all),el('h2',{},'جست‌وجو'),find,hits];
+}
+
+function marksPage(){
+  const saved=el('section');
+  const drawMarks=()=>{const marks=load('marks',[]);
+    saved.replaceChildren(marks.length?list(marks.map(m=>[row(m.href,m.title,m.heading,icon(I.mark)),
+      el('button',{type:'button',className:'remove','aria-label':'حذف نشانک '+m.heading,onclick:()=>{keep('marks',load('marks',[]).filter(x=>x.href!==m.href));drawMarks()}},'حذف')]))
+      :el('p',{className:'note'},'هنوز نشانکی ندارید. هنگام خواندن، دکمهٔ «نشانک» کنار هر بخش را بزنید.'))};
+  drawMarks();
+  return [el('h1',{},'نشانک‌ها'),saved];
+}
+
+function volume(all,v,items){
+  const box=el('div'), search=el('input',{type:'search',placeholder:'جست‌وجوی نام داستان','aria-label':'جست‌وجوی نام داستان'});
+  const last=load('last'), grouped=items.some(x=>x.group), siblings=all.filter(x=>x.work_id===v.work_id);
+  const storyRow=x=>{const p=percent(x.id), minutes=fa(Math.max(1,Math.round(x.chars/900)))+' دقیقه';
+    const state=p===100?'، خوانده شد':p>2?`، ${fa(p)}٪ خوانده شده`:'';
+    const a=row('#story='+x.id,x.title,null,el('span',{className:'num'},x.no?fa(x.no):'•'));a.querySelector('.go').remove();
+    if(last?.id===x.id)a.classList.add('here');
+    const [more,blurb]=x.teaser?peek(x.teaser,x.title):[null,null];
+    const read=el('a',{href:'#story='+x.id,className:'read','aria-label':'خواندنِ '+x.title},p>2&&p<100?'ادامه':'خواندن',el('span',{'aria-hidden':'true'},'‹'));
+    return [a,el('div',{className:'acts'},el('small',{},minutes+state+(last?.id===x.id?'، اینجا بودید':'')),more,read),blurb].filter(Boolean)};
+  const here=items.find(x=>x.id===last?.id), key='open:'+v.id, eraKey='era:'+v.id, names=eras(items);
+  let era=here&&eraOf(here)?eraOf(here):load(eraKey,names[0]??''), tag=null;
+  if(!names.includes(era))era=names[0]??'';
+  let opened=load(key,null)??[(here??items[0])?.group?.cycle];
+  if(here?.group&&!opened.includes(here.group.cycle))opened.push(here.group.cycle);
+  const groupView=(found,filtering)=>{
+    const cycles=new Map();found.forEach(x=>{const n=x.group?.cycle??'';if(!cycles.has(n))cycles.set(n,[]);cycles.get(n).push(x)});
+    const intro=!filtering&&found.find(x=>x.group?.intro)?.group;
+    return [intro?el('div',{},...(([b,p])=>[el('div',{className:'era'},el('span',{},intro.era),b),p])(peek(intro.intro,intro.era))):null,...[...cycles].map(([name,xs])=>{
+      if(!name)return list(xs.map(storyRow));
+      const rows=list(xs.map(storyRow)), toggle=el('button',{type:'button',className:'toggle'},el('span',{},name,el('small',{},fa(xs.length)+' داستان')));
+      const head=el('div',{className:'chead'},toggle), d=el('div',{className:'cycle'},head,rows);
+      if(xs[0].group?.teaser){const [b,p]=peek(xs[0].group.teaser,name);head.append(b);head.after(p)}
+      const set=open=>{rows.hidden=!open;d.classList.toggle('open',open);toggle.setAttribute('aria-expanded',String(open))};
+      toggle.onclick=()=>{const open=rows.hidden;set(open);if(!filtering){opened=opened.filter(n=>n!==name);if(open)opened.push(name);keep(key,opened)}
+        /* opened near the bottom of the screen: bring its stories into view */
+        if(open&&rows.getBoundingClientRect().top>innerHeight*.6)head.scrollIntoView()};
+      set(filtering||opened.includes(name));return d})].filter(Boolean)};
+  const eraTabs=names.length>1?el('div',{className:'tabs',role:'group','aria-label':'دوره‌ها'},...names.map(n=>el('button',{type:'button',onclick:()=>{era=n;keep(eraKey,n);search.value='';tag=null;paintChips();show()}},n.replace(/^دورهٔ /,'')))):null;
+  const show=()=>{const term=search.value.trim(), filtering=Boolean(term||tag);
+    /* searching looks through the whole volume; browsing shows one era. Stories with no era sit in the first one. */
+    const found=items.filter(x=>x.title.includes(term)&&(!tag||x.tags?.includes(tag))&&(filtering||names.length<2||(eraOf(x)||names[0])===era));
+    if(eraTabs)[...eraTabs.children].forEach((b,k)=>b.setAttribute('aria-pressed',String(!filtering&&names[k]===era)));
+    if(!found.length)return box.replaceChildren(el('p',{},'داستانی پیدا نشد. نام یا برچسب دیگری را امتحان کنید.'));
+    box.replaceChildren(...(grouped?groupView(found,filtering):[list(found.map(storyRow))]))};
+  const count=new Map();items.forEach(x=>x.tags?.forEach(t=>count.set(t,(count.get(t)??0)+1)));
+  const tags=[...count].sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
+  const chips=el('div',{className:'chips',role:'group','aria-label':'برچسب‌ها',hidden:true},...tags.map(n=>
+    el('button',{type:'button','aria-pressed':'false',onclick:()=>{tag=tag===n?null:n;paintChips();show()}},n)));
+  const paintChips=()=>[...chips.children].forEach(o=>o.setAttribute('aria-pressed',String(o.textContent===tag)));
+  const filter=tags.length?el('button',{type:'button','aria-expanded':'false',onclick:()=>{chips.hidden=!chips.hidden;filter.setAttribute('aria-expanded',String(!chips.hidden));if(chips.hidden&&tag){tag=null;paintChips();show()}}},'فیلتر'):null;
+  search.oninput=show;show();
+  return [el('h1',{className:'book'},v.work),el('p',{className:'note'},`${v.poet}، ${v.title}، ${fa(items.length)} داستان`),
+    siblings.length>1?el('nav',{className:'tabs','aria-label':'دفترها'},...siblings.map(x=>{const a=el('a',{href:'#volume='+x.id},x.title);if(x.id===v.id)a.setAttribute('aria-current','page');return a})):null,
+    eraTabs,el('div',{className:'find'},search,filter),chips,box];
+}
+
+function story(all,s,items){
+  const v=all.find(x=>x.id===s.volume_id), i=items.findIndex(x=>x.id===s.id), prev=items[i-1], next=items[i+1];
+  const art=el('article'), heads=[];
+  s.sections.forEach((c,k)=>{
+    const n=k+1, href='#story='+s.id+'='+n, has=()=>load('marks',[]).some(m=>m.href===href);
+    const label=el('span'), mark=el('button',{type:'button',className:'mark'},icon(I.mark),label);
+    const paint=()=>{mark.setAttribute('aria-pressed',has());label.textContent=has()?'نشانک شد':'نشانک'};
+    mark.onclick=()=>{const rest=load('marks',[]).filter(x=>x.href!==href);if(!has())rest.push({href,title:s.title,heading:c.heading});keep('marks',rest);paint()};
+    paint();
+    const head=el('h3',{id:'s'+n},c.heading);heads.push(head);
+    art.append(head,el('p',{},c.text),el('div',{className:'tools'},el('details',{},el('summary',{},'بیت‌های اصلی'),el('div',{className:'verses'},...c.verses.map(x=>el('span',{},x.text)))),mark));
+  });
+  const no=items[i]?.no, siblings=all.filter(x=>x.work_id===v.work_id), after=siblings[siblings.indexOf(v)+1];
+  /* where the reader is: book and volume, story number, section */
+  $('where-book').textContent=bookName(v);
+  let at=-1;
+  locate=()=>{const k=heads.reduce((found,h,j)=>h.getBoundingClientRect().top<innerHeight*.4?j:found,-1);
+    at=k;$('where-at').textContent=(no?`داستان ${fa(no)}، `:'')+(k<0?s.title:`بخش ${fa(k+1)} از ${fa(heads.length)}`)};
+  const nearby=(x,word)=>x?el('li',{},row('#story='+x.id,x.title,word,el('span',{className:'num'},x.no?fa(x.no):'•'))):null;
+  openMap=()=>{const sheet=$('map'), era=items[i]?.group;
+    const sections=el('ul',{className:'list sub'},...heads.map((h,k)=>{const b=el('button',{type:'button',className:'row',onclick:()=>{sheet.close();h.scrollIntoView()}},s.sections[k].heading);if(k===at)b.setAttribute('aria-current','true');return el('li',{},b)}));
+    const others=works(all).filter(vs=>vs[0].work_id!==v.work_id).flat();
+    sheet.replaceChildren(el('div',{className:'sheet'},
+      el('header',{},el('h2',{},'شما اینجا هستید'),el('button',{type:'button',className:'tool',onclick:()=>sheet.close()},'بستن')),
+      el('p',{className:'help'},'این نقشهٔ راهِ شماست. می‌بینید کجا هستید و از همین‌جا می‌توانید به بخش، داستان، دفتر یا کتابِ دیگری بروید.'),
+      siblings.length>1?el('nav',{className:'tabs','aria-label':'دفترها'},...siblings.map(x=>{const a=el('a',{href:'#volume='+x.id},x.title);if(x.id===v.id)a.setAttribute('aria-current','page');return a})):null,
+      el('p',{className:'note'},[bookName(v),era?.era,era?.cycle].filter(Boolean).join('، ')),
+      el('h2',{},s.title),sections,
+      el('h2',{},'داستان‌های کنار این'),el('ul',{className:'list'},nearby(prev,'داستان قبلی'),nearby(next,'داستان بعدی'),el('li',{},row('#volume='+v.id,'همهٔ داستان‌ها',eras(items).length>1?'دوره‌ها و فصل‌ها':'فهرست کامل',icon(I.list)))),
+      others.length?el('h2',{},'کتاب دیگر'):null,others.length?books(others):null));
+    sheet.showModal();sheet.scrollTop=0};
+  const end=(x,word)=>x?el('a',{href:'#story='+x.id},el('small',{},word),x.title):el('span');
+  const about=el('p',{className:'note'},(no?`داستان ${fa(no)} از ${bookName(v)}، `:bookName(v)+'، ')+fa(s.sections.length)+' بخش');
+  const [button,summary]=s.subtitle?peek(s.subtitle,s.title):[null,null];
+  return [el('h1',{},s.title),el('div',{className:'meta'},about,button),summary,art,
+    el('div',{className:'end'},el('p',{className:'note'},next?'پایان این داستان':'پایان آخرین داستان این فهرست'),
+      el('div',{className:'ends'},end(prev,'داستان قبلی'),end(next,'داستان بعدی')),
+      !next&&after?el('p',{},el('a',{className:'button',href:'#volume='+after.id},'رفتن به '+after.title)):null)];
+}
+
+async function route(){
+  const me=++turn, [kind,id,part]=location.hash.slice(1).split('=');
+  current=null;locate=openMap=null;$('bar').style.width=0;openPanel(false);$('map').close();
+  try{
+    const all=(await get('/api/volumes')).filter(v=>v.stories>0);
+    let nodes, place='', after=()=>scrollTo(0,0);
+    if(kind==='story'){
+      const s=await get('/api/stories/'+encodeURIComponent(id)), items=await get(`/api/volumes/${s.volume_id}/stories`);
+      if(me!==turn)return;
+      const pos=load('pos:'+id,0), v=all.find(x=>x.id===s.volume_id);
+      keep('last',{id,title:s.title});keep('vol',v.id);keep('work:'+v.work_id,v.id);
+      nodes=story(all,s,items);document.title=s.title+' | پارسی گنج';
+      after=()=>{if(part)$('s'+part)?.scrollIntoView();else scrollTo(0,pos>.95?0:pos*max());current=id;$('bar').style.width=ratio()*100+'%';locate()};
+    }else{
+      document.title='پارسی گنج';
+      if(kind==='volume'||kind==='list'){
+        const v=all.find(x=>x.id===id)??all[0], items=await get(`/api/volumes/${encodeURIComponent(v.id)}/stories`);
+        if(me!==turn)return;
+        keep('vol',v.id);keep('work:'+v.work_id,v.id);nodes=volume(all,v,items);place='list';
+        /* open the list where the reader left it */
+        after=()=>{const h=app.querySelector('.here');if(h&&h.offsetParent)h.scrollIntoView({block:'center'});else scrollTo(0,0)};
+      }else if(kind==='marks'){nodes=marksPage();place='marks';
+      }else{
+        nodes=await home(all);if(me!==turn)return;
+        place='home';
+      }
+    }
+    dock(place);
+    $('where').hidden=kind!=='story';$('brand').classList.toggle('compact',kind==='story');
+    app.replaceChildren(...nodes.filter(Boolean));after();
+  }catch{
+    if(me!==turn)return;
+    dock();app.replaceChildren(el('p',{},'این صفحه بارگذاری نشد. اتصال را بررسی کنید و دوباره تلاش کنید.'),el('button',{type:'button',className:'button',onclick:route},'تلاش دوباره'));
+  }
+}
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+prefs();addEventListener('hashchange',route);route();
+</script>
+</body>
+</html>
