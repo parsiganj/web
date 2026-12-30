@@ -386,7 +386,9 @@ function story(all,s,items){
   const end=(x,word)=>x?el('a',{href:'#story='+x.id},el('small',{},word),x.title):el('span');
   const about=el('p',{className:'note'},(no?`داستان ${fa(no)} از ${bookName(v)}، `:bookName(v)+'، ')+fa(s.sections.length)+' بخش');
   const [button,summary]=s.subtitle?peek(s.subtitle,s.title):[null,null];
-  return [el('h1',{},s.title),el('div',{className:'meta'},about,button),summary,art,
+  const arc=items.find(x=>x.arc?.ids.includes(s.id))?.arc;
+  const together=arc?el('a',{href:'#story=~'+arc.ids[0]},'خواندن یکجا · '+arc.title):null;
+  return [el('h1',{},s.title),el('div',{className:'meta'},about,button),summary,together,art,
     el('div',{className:'end'},el('p',{className:'note'},next?'پایان این داستان':'پایان آخرین داستان این فهرست'),
       el('div',{className:'ends'},end(prev,'داستان قبلی'),end(next,'داستان بعدی')),
       !next&&after?el('p',{},el('a',{className:'button',href:'#volume='+after.id},'رفتن به '+after.title)):null)];
@@ -399,7 +401,17 @@ async function route(){
     const all=(await get('/api/volumes')).filter(v=>v.stories>0);
     let nodes, place='', after=()=>scrollTo(0,0);
     if(kind==='story'){
-      const s=await get('/api/stories/'+encodeURIComponent(id)), items=await get(`/api/volumes/${s.volume_id}/stories`);
+      const joined=id.startsWith('~'), first=joined?id.slice(1):id;
+      let s=await get('/api/stories/'+encodeURIComponent(first)), items=await get(`/api/volumes/${s.volume_id}/stories`);
+      if(joined){
+        const index=items.findIndex(x=>x.id===first), arc=items[index]?.arc;
+        if(!arc){location.replace('#story='+first);return}
+        const parts=[s,...await Promise.all(arc.ids.slice(1).map(key=>get('/api/stories/'+encodeURIComponent(key))))];
+        s={...s,id,title:arc.title,subtitle:arc.subtitle,sections:parts.flatMap(p=>p.sections.map((c,k)=>
+          k?c:{...c,heading:p.title+' · '+c.heading}))};
+        items=items.slice();
+        items.splice(index,parts.length,{id,title:s.title,group:items[index].group});
+      }
       if(me!==turn)return;
       const pos=load('pos:'+id,0), v=all.find(x=>x.id===s.volume_id);
       keep('last',{id,title:s.title});keep('vol',v.id);keep('work:'+v.work_id,v.id);
